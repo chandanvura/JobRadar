@@ -8,7 +8,7 @@ from .main import TelegramDeliveryError, ensure_telegram_ready, telegram_raise_f
 
 
 HEALTH_URL = "https://jobradar.chandanvura.workers.dev/api/health"
-JOBS_URL = "https://jobradar.chandanvura.workers.dev/api/jobs?limit=100"
+JOBS_URL = "https://jobradar.chandanvura.workers.dev/api/dashboard"
 SITE_URL = "https://jobradar.chandanvura.workers.dev/"
 
 
