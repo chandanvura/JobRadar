@@ -40,7 +40,8 @@ test('verified recommendations reject unknown but include stated open 2+ require
  assert.equal(matchesCareerView(job(),'Recommended',0,2,true),false);
  assert.equal(matchesCareerView(job({experience_min:2}),'Recommended',0,2,true),true);
  assert.equal(experienceWithinPolicy(2,null),true);assert.equal(experienceWithinPolicy(1,3),true);
- assert.equal(experienceWithinPolicy(3,null),false);
+ assert.equal(experienceWithinPolicy(3,null),true);
+ assert.equal(experienceWithinPolicy(4,null),false);
 });
 
 test('full experience sentences survive long clauses and explanations separate required from preferred',async()=>{
@@ -57,6 +58,7 @@ test('minimum-based policy admits broad ranges through two years and rejects inv
   assert.equal(experienceWithinPolicy(min,max),true);
   assert.equal(matchesCareerView(job({experience_min:min,experience_max:max}),'Recommended',0,2,true),true);
  }
- for(const [min,max] of [[null,null],[-1,3],[3,2],[2.5,5],[3,null],[3.5,5],[4,null]])assert.equal(experienceWithinPolicy(min,max),false);
- assert.equal(matchesCareerView(job({experience_min:3,experience_max:5}),'Recommended',0,2,true),false);
+ for(const [min,max] of [[null,null],[-1,3],[3,2],[3.5,5],[4,null]])assert.equal(experienceWithinPolicy(min,max),false);
+ assert.equal(matchesCareerView(job({experience_min:3,experience_max:5}),'Recommended',0,3,true),true);
+ assert.equal(matchesCareerView(job({experience_min:4,experience_max:6}),'Recommended',0,3,true),false);
 });

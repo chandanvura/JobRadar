@@ -71,13 +71,13 @@ class InfineonCareerAdapter:
                         or urljoin(self.board,record.get('positionUrl',''))!=item['url'] or record.get('publicUrl')!=item['url']):
                     raise ValueError('Infineon PCSX detail does not match its listed position identity')
                 description=clean(record.get('jobDescription'))
-                if not description:raise ValueError('Infineon PCSX detail omitted full requirements')
+                if not description:return None
                 job=dict(title=record['name'],description=description,location=location_text(record.get('locations'),record.get('standardizedLocations'),record.get('location')))
                 # postedTs is the published Unix posting timestamp, corroborated with JobPosting.datePosted.
                 stamp=record.get('postedTs')
                 posted=epoch_ms(stamp*1000) if isinstance(stamp,(int,float)) else None
                 return make_job(ident,job['title'],company.name,job['location'],job['description'],self.provider,'company_career',item['url'],item['url'],self.board,posting=posted)
-            jobs=await asyncio.gather(*(convert(ident,item) for ident,item in found.items()))
+            jobs=[j for j in await asyncio.gather(*(convert(ident,item) for ident,item in found.items())) if j is not None]
             _,check=await page(0,total)
             if check!=first:raise SnapshotChanged('Infineon first page changed during detail collection')
         return jobs,total
