@@ -62,7 +62,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - run: pip install -r requirements-dev.txt
       - name: Run matching, distribution, and notifier tests
         run: python -m pytest -q
@@ -81,7 +80,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - run: pip install -r requirements.txt
       - name: Discover shard ${{ matrix.shard }}
         run: |
@@ -118,7 +116,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - run: pip install -r requirements.txt
       - name: Download all shard results
         uses: actions/download-artifact@v8
