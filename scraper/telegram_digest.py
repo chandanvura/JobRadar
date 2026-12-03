@@ -8,7 +8,7 @@ from .main import TelegramDeliveryError, ensure_telegram_ready, telegram_raise_f
 
 
 HEALTH_URL = "https://jobradar.chandanvura.workers.dev/api/health"
-JOBS_URL = "https://jobradar.chandanvura.workers.dev/api/jobs?limit=5"
+JOBS_URL = "https://jobradar.chandanvura.workers.dev/api/jobs?limit=100"
 SITE_URL = "https://jobradar.chandanvura.workers.dev/"
 
 
@@ -26,7 +26,7 @@ def format_digest(health: Dict, top_jobs: Optional[List[Dict]] = None) -> str:
         f"🎯 JobRadar Daily Update: {state}",
         "",
         f"📊 Sources Checked: {successful}/{checked}",
-        f"💼 Current 0-2 YOE Roles: {candidates}",
+        f"💼 Active Candidate Roles: {candidates}",
         f"🕒 Latest Scan: {run.get('finished_at') or 'Unavailable'}",
     ]
 
@@ -62,9 +62,9 @@ async def send_digest():
             if jobs_resp.status_code == 200:
                 jobs_data = jobs_resp.json()
                 if isinstance(jobs_data, dict) and "jobs" in jobs_data:
-                    top_jobs = jobs_data["jobs"]
+                    top_jobs = [j for j in jobs_data["jobs"] if j.get("is_eligible")]
                 elif isinstance(jobs_data, list):
-                    top_jobs = jobs_data
+                    top_jobs = [j for j in jobs_data if j.get("is_eligible")]
         except Exception as exc:  # nosec B110
             # Fall back to health-only digest if jobs endpoint is slow
             _ = exc
