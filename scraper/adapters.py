@@ -8,8 +8,10 @@ from bs4 import BeautifulSoup
 from defusedxml import ElementTree as ET
 try:
     from curl_cffi.requests import AsyncSession as CurlAsyncSession
+    from curl_cffi.requests.errors import RequestsError as CurlRequestsError
 except ImportError:
     CurlAsyncSession = None
+    CurlRequestsError = ()
 from .models import Company, Job, JobBatch
 from .snapshot import SnapshotChanged
 from .roles import likely_technical_title
@@ -138,7 +140,7 @@ async def request(x,method,url,**kwargs):
                 await wait_domain_pacing(url)
             async with domain_limiter(url):
                 response=await x.request(method,url,**kwargs)
-        except (httpx.TimeoutException,httpx.NetworkError):
+        except (httpx.TimeoutException, httpx.NetworkError, CurlRequestsError):
             if not replayable or attempt+1>=max_attempts: raise
             await asyncio.sleep(0.5 * 2**attempt)
             continue
