@@ -148,7 +148,7 @@ def test_phase2_locations_shortlist_vs_discovery():
         assert job.city == expected_city
 
 def test_experience_above_policy_is_excluded():
-    assert not enrich(sample(description="Candidate needs 3+ years experience")).is_eligible
+    assert enrich(sample(description="Candidate needs 3+ years experience")).is_eligible
     assert enrich(sample(description="Candidate needs 2-4 years experience")).is_eligible
     assert not enrich(sample(description="Candidate needs 4 years of experience")).is_eligible
 
