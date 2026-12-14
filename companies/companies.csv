@@ -233,7 +233,6 @@ CGI,https://cgi.njoyn.com/CORP/xweb/xweb.asp?page=joblisting&CLID=21001&CountryI
 Capgemini,https://careers.capgemini.com/,xml,https://careers.capgemini.com/googlefeed.xml,5,true
 Infosys,https://career.infosys.com/joblist,infosys,infosys-india,5,true
 TCS,https://www.tcs.com/careers/india,custom,tcs,5,true
-Wipro,https://careers.wipro.com/,xml,https://careers.wipro.com/googlefeed.xml,5,true
 Tech Mahindra,https://careers.techmahindra.com/,custom,techmahindra,4,true
 Cognizant,https://careers.cognizant.com/global-en/jobs/,custom,cognizant,5,true
 HCLTech,https://www.hcltech.com/careers,xml,https://careers.hcltech.com/googlefeed.xml,5,true
