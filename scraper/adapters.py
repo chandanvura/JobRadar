@@ -695,6 +695,7 @@ def jobvite_config(c):
     return slug,eid
 
 def parse_jobvite_xml(xml,company,careers_url):
+    xml=re.sub(r"&#(?:0|[1-8]|1[12]|1[4-9]|2\d|3[01]);|&#x0*(?:[0-8bBcCeEfF]|1[0-9a-fA-F]);","",xml)
     root=ET.fromstring(xml); jobs=[]
     for item in root.findall(".//job"):
         value=lambda name: clean(item.findtext(name) or "")
