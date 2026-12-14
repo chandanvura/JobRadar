@@ -20,7 +20,7 @@ class TalentBrewCareerAdapter:
                 # Restart from page one; never accept a partial or deduplicated scan.
 
     async def _fetch_jobs(self, company, use_snapshot=False):
-        from .adapters import fetch_detail, clean, client, jsonld_objects, likely_target, location_text, make_job, request
+        from .adapters import fetch_detail, clean, workday_client, jsonld_objects, likely_target, location_text, make_job, request
         host = urlparse(company.careers_url).hostname
         if urlparse(company.careers_url).scheme != 'https' or not company.ats_identifier.isdigit():
             raise ValueError('Invalid TalentBrew employer source')
@@ -29,7 +29,7 @@ class TalentBrewCareerAdapter:
             if parsed.scheme != 'https' or parsed.hostname != host:
                 raise ValueError('TalentBrew pagination and details must remain on the official career host')
             return url
-        async with client(timeout=40) as x:
+        async with workday_client(timeout=40) as x:
             url = company.careers_url; pages = set(); found = {}; expected_count = None
             for _ in range(100):
                 if url in pages: raise ValueError('TalentBrew pagination repeated a page')
