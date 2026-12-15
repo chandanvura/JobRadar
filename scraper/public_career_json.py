@@ -90,7 +90,7 @@ class PublicCareerJSONAdapter:
             if kind=='avalara':
                 soup=BeautifulSoup(r.text,'html.parser')
                 links={urljoin(str(r.url),a['href']) for a in soup.select('a[href]')}
-                if 'https://app.careerpuck.com/job-board/avalara' not in links:raise ValueError('Official Avalara website no longer publishes this board')
+                if not ({'https://app.careerpuck.com/job-board/avalara', 'https://careers.avalara.com/jobs'} & links):raise ValueError('Official Avalara website no longer publishes this board')
             elif 'atlassian' not in r.text.lower() or 'careers' not in r.text.lower():raise ValueError('Official Atlassian careers application is missing')
             r=await request(x,'GET',endpoint);r.raise_for_status();first=r.json()
             prepare = _prepare_atlassian_payload if kind == 'atlassian' else lambda payload: payload
