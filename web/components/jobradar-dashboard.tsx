@@ -753,6 +753,11 @@ function DashboardContent() {
           return false;
         if (
           matchMode === "Exact" &&
+          !match.experienceMatch
+        )
+          return false;
+        if (
+          matchMode === "Exact" &&
           preferences.titles.length &&
           !match.titleMatch
         )
