@@ -542,3 +542,20 @@ def test_sre_and_ansible_internships_and_entry_classification():
     assert entry.is_eligible
     assert entry.role_category == "SRE"
 
+
+def test_senior_and_level_3_4_titles_not_inferred_entry_level_without_jd_yoe():
+    for title in (
+        "Senior Application Software Engineer",
+        "Sr Software engineer - Salesforce",
+        "Infrastructure Engineer III",
+        "Data Engineer 4",
+        "Senior Associate Software Engineer",
+    ):
+        job = enrich(sample(title=title, location="Bengaluru", description="Build scalable distributed systems using Python."))
+        assert not job.is_eligible
+        assert job.eligibility_reason == "Experience not stated — verify"
+
+    assoc = enrich(sample(title="Associate Software Engineer", location="Bengaluru", description="Build scalable distributed systems."))
+    assert assoc.is_eligible
+
+
